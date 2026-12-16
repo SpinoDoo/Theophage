@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnNamedGame", "UnNamedGame.csproj", "{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Theophage", "Theophage.csproj", "{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

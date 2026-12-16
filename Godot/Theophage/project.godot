@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="UnNamedGame"
+config/name="Theophage"
 run/main_scene="uid://dxvchi1jrlhkg"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
@@ -22,7 +22,7 @@ window/stretch/aspect="expand"
 
 [dotnet]
 
-project/assembly_name="UnNamedGame"
+project/assembly_name="Theophage"
 
 [input]
 
