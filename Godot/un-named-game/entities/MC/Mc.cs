@@ -26,6 +26,15 @@ public partial class Mc : CharacterBody3D
     [Export] public float BlinkCooldown = 1f;
     [Export] public bool BlinkStopsAtObstacles = true;
 
+    // Lvl
+    [ExportGroup("Level")]
+    [Export] public int Level = 1;
+    [Export] public int Experience = 0;
+    [Export] public int BaseCost = 10;
+    [Export] public int step = 5;
+    private int _experienceToNextLevel => BaseCost + step * (Level - 1);
+
+
     private float _blinkCooldownLeft;
     private Vector3 _facingDirection = Vector3.Right;
 
@@ -71,11 +80,8 @@ public partial class Mc : CharacterBody3D
         bool busy = WeaponHolder.Instance != null && WeaponHolder.Instance.IsBusy;
 
         Vector3 target = busy ? Vector3.Zero : inputDirection * MaxSpeed;
-        float rate;
-        if (busy)
-            rate = AttackFriction;
-        else
-            rate = inputDirection != Vector3.Zero ? Acceleration : Friction;
+        float rate = busy ? AttackFriction : inputDirection != Vector3.Zero ? Acceleration : Friction;
+
 
         velocity = velocity.MoveToward(target, rate * dt);
 
@@ -99,5 +105,21 @@ public partial class Mc : CharacterBody3D
 
         GlobalPosition += offset;
         _blinkCooldownLeft = BlinkCooldown;
+    }
+
+    public void GainExperience(int amount)
+    {
+        Experience += amount;
+        if(Experience >= _experienceToNextLevel)
+        {
+            LevelUp();
+        }
+    }
+
+    private void LevelUp()
+    {
+        Experience -= _experienceToNextLevel;
+        Level++;
+        GD.Print($"Level Up! New Level: {Level}");
     }
 }

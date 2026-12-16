@@ -23,8 +23,13 @@ public partial class Enemys : CharacterBody3D
     public bool IsDead => _isDead;
     public Vector3 Facing => _facing;
 
+    private int _experienceToGive = 5;
+
+    private Vector3 _startPosition;
+
     public override void _Ready()
     {
+        _startPosition = GlobalPosition;
         _hp = MaxHp;
         AddToGroup(EnemyGroup);
     }
@@ -80,7 +85,9 @@ public partial class Enemys : CharacterBody3D
 
     private void Die()
     {
-        _isDead = true;
-        QueueFree();
+        Mc.Instance?.GainExperience(_experienceToGive);
+        //_isDead = true;
+        GlobalPosition = _startPosition;
+        _hp = MaxHp;
     }
 }
