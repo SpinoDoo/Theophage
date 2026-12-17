@@ -9,11 +9,11 @@ Global
 	ExportRelease|Any CPU = ExportRelease|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
-		{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
-		{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
-		{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{5D5A5B00-F331-4EAB-A357-F265A647E06F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D5A5B00-F331-4EAB-A357-F265A647E06F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D5A5B00-F331-4EAB-A357-F265A647E06F}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{5D5A5B00-F331-4EAB-A357-F265A647E06F}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{5D5A5B00-F331-4EAB-A357-F265A647E06F}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{5D5A5B00-F331-4EAB-A357-F265A647E06F}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
 	EndGlobalSection
 EndGlobal
