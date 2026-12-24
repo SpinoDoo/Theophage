@@ -1,0 +1,566 @@
+[gd_scene format=3 uid="uid://bcoxr1xi6044h"]
+
+[ext_resource type="Script" uid="uid://25qvopvp5byx" path="res://ui/pause_menu/Skill Tree/SkillTree.cs" id="1_ts7rk"]
+[ext_resource type="Script" uid="uid://qqll5q70hu5d" path="res://ui/pause_menu/Skill Tree/InnerLayout.cs" id="2_da4mn"]
+[ext_resource type="Script" uid="uid://c2uniddct5vey" path="res://ui/pause_menu/Skill Tree/MiddleLayout.cs" id="3_odais"]
+[ext_resource type="Script" path="res://ui/pause_menu/Skill Tree/OuterLayout.cs" id="4_outer"]
+[ext_resource type="Script" path="res://ui/pause_menu/Skill Tree/SkillButton.cs" id="5_skillbtn"]
+[ext_resource type="Theme" path="res://ui/pause_menu/Skill Tree/round_button.tres" id="6_round"]
+[ext_resource type="Script" path="res://ui/pause_menu/Skill Tree/CharacterPreview.cs" id="7_preview"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+
+[node name="SkillTree" type="Control" unique_id=1529763509]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ts7rk")
+
+[node name="InnerLayout" type="Control" parent="." unique_id=720432294]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_da4mn")
+
+[node name="CharacterPreview" type="SubViewportContainer" parent="InnerLayout" unique_id=1204417733]
+layout_mode = 0
+offset_left = -80.0
+offset_top = -120.0
+offset_right = 80.0
+offset_bottom = 120.0
+mouse_filter = 2
+stretch = true
+script = ExtResource("7_preview")
+
+[node name="SubViewport" type="SubViewport" parent="InnerLayout/CharacterPreview" unique_id=871120945]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(160, 240)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="InnerLayout/CharacterPreview/SubViewport" unique_id=1630054218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 5)
+projection = 1
+size = 2.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="InnerLayout/CharacterPreview/SubViewport" unique_id=402217786]
+transform = Transform3D(0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766044, -0.5, -0.663414, 0.55667, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="InnerLayout/CharacterPreview/SubViewport" unique_id=1977340061]
+environment = SubResource("Environment_preview")
+
+[node name="Hp" type="Label" parent="InnerLayout" unique_id=1351101009]
+layout_mode = 0
+offset_left = -235.0
+offset_top = -70.0
+offset_right = -85.0
+offset_bottom = -47.0
+horizontal_alignment = 2
+
+[node name="Strength" type="Label" parent="InnerLayout" unique_id=183270705]
+layout_mode = 0
+offset_left = -235.0
+offset_top = 45.0
+offset_right = -85.0
+offset_bottom = 68.0
+horizontal_alignment = 2
+
+[node name="Speed" type="Label" parent="InnerLayout" unique_id=797795937]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 45.0
+offset_right = 235.0
+offset_bottom = 68.0
+horizontal_alignment = 0
+
+[node name="Xp" type="Label" parent="InnerLayout" unique_id=1393523018]
+layout_mode = 0
+offset_left = 85.0
+offset_top = -70.0
+offset_right = 235.0
+offset_bottom = -47.0
+horizontal_alignment = 0
+
+[node name="Level" type="Label" parent="InnerLayout" unique_id=100986905]
+layout_mode = 0
+offset_left = -100.0
+offset_top = -155.0
+offset_right = 100.0
+offset_bottom = -132.0
+horizontal_alignment = 1
+
+[node name="AbsorbedFata" type="Label" parent="InnerLayout" unique_id=1269207668]
+layout_mode = 0
+offset_left = -150.0
+offset_top = 130.0
+offset_right = 150.0
+offset_bottom = 176.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MiddleLayout" type="Control" parent="." unique_id=1891971091]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_round")
+script = ExtResource("3_odais")
+
+[node name="Dagger" type="Button" parent="MiddleLayout" unique_id=1975137540]
+layout_mode = 0
+offset_left = -42.0
+offset_top = -232.0
+offset_right = 42.0
+offset_bottom = -148.0
+autowrap_mode = 2
+
+[node name="ClockOnChain" type="Button" parent="MiddleLayout" unique_id=828093739]
+layout_mode = 0
+offset_left = 70.0
+offset_top = -196.0
+offset_right = 154.0
+offset_bottom = -112.0
+autowrap_mode = 2
+
+[node name="Sword" type="Button" parent="MiddleLayout" unique_id=299135623]
+layout_mode = 0
+offset_left = 139.0
+offset_top = -101.0
+offset_right = 223.0
+offset_bottom = -17.0
+autowrap_mode = 2
+
+[node name="Warhammer" type="Button" parent="MiddleLayout" unique_id=156949461]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 17.0
+offset_right = 223.0
+offset_bottom = 101.0
+autowrap_mode = 2
+
+[node name="Spear" type="Button" parent="MiddleLayout" unique_id=1781896305]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 112.0
+offset_right = 154.0
+offset_bottom = 196.0
+autowrap_mode = 2
+
+[node name="Bow" type="Button" parent="MiddleLayout" unique_id=1296970591]
+layout_mode = 0
+offset_left = -42.0
+offset_top = 148.0
+offset_right = 42.0
+offset_bottom = 232.0
+autowrap_mode = 2
+
+[node name="Familiar" type="Button" parent="MiddleLayout" unique_id=88520014]
+layout_mode = 0
+offset_left = -154.0
+offset_top = 112.0
+offset_right = -70.0
+offset_bottom = 196.0
+autowrap_mode = 2
+
+[node name="Staff" type="Button" parent="MiddleLayout" unique_id=1259112456]
+layout_mode = 0
+offset_left = -223.0
+offset_top = 17.0
+offset_right = -139.0
+offset_bottom = 101.0
+autowrap_mode = 2
+
+[node name="Shield" type="Button" parent="MiddleLayout" unique_id=1246909809]
+layout_mode = 0
+offset_left = -223.0
+offset_top = -101.0
+offset_right = -139.0
+offset_bottom = -17.0
+autowrap_mode = 2
+
+[node name="Summon" type="Button" parent="MiddleLayout" unique_id=108087384]
+layout_mode = 0
+offset_left = -154.0
+offset_top = -196.0
+offset_right = -70.0
+offset_bottom = -112.0
+autowrap_mode = 2
+
+[node name="OuterLayout" type="Control" parent="." unique_id=1139265956]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_round")
+script = ExtResource("4_outer")
+
+[node name="Dagger1" type="Button" parent="OuterLayout" unique_id=355495917 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -179.0
+offset_right = 14.0
+offset_bottom = -151.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Dagger2")]
+
+[node name="Dagger2" type="Button" parent="OuterLayout" unique_id=204154036 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -219.0
+offset_right = 14.0
+offset_bottom = -191.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Dagger3"), NodePath("../Passive1")]
+
+[node name="Dagger3" type="Button" parent="OuterLayout" unique_id=1164280836]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -259.0
+offset_right = 14.0
+offset_bottom = -231.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive1" type="Button" parent="OuterLayout" unique_id=860103883 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = -199.0
+offset_right = 74.0
+offset_bottom = -171.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../ClockOnChain2")]
+
+[node name="ClockOnChain1" type="Button" parent="OuterLayout" unique_id=84949445 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 83.0
+offset_top = -147.0
+offset_right = 111.0
+offset_bottom = -119.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../ClockOnChain2")]
+
+[node name="ClockOnChain2" type="Button" parent="OuterLayout" unique_id=1123271504 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 106.0
+offset_top = -180.0
+offset_right = 134.0
+offset_bottom = -152.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../ClockOnChain3"), NodePath("../Passive2")]
+
+[node name="ClockOnChain3" type="Button" parent="OuterLayout" unique_id=1557353089]
+layout_mode = 0
+offset_left = 130.0
+offset_top = -212.0
+offset_right = 158.0
+offset_bottom = -184.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive2" type="Button" parent="OuterLayout" unique_id=333189563 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 144.0
+offset_top = -129.0
+offset_right = 172.0
+offset_bottom = -101.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Sword2")]
+
+[node name="Sword1" type="Button" parent="OuterLayout" unique_id=1978317223 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 143.0
+offset_top = -65.0
+offset_right = 171.0
+offset_bottom = -37.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Sword2")]
+
+[node name="Sword2" type="Button" parent="OuterLayout" unique_id=1835643786 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 181.0
+offset_top = -77.0
+offset_right = 209.0
+offset_bottom = -49.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Sword3"), NodePath("../Passive3")]
+
+[node name="Sword3" type="Button" parent="OuterLayout" unique_id=1130560187]
+layout_mode = 0
+offset_left = 219.0
+offset_top = -90.0
+offset_right = 247.0
+offset_bottom = -62.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive3" type="Button" parent="OuterLayout" unique_id=1102038393 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 181.0
+offset_top = -14.0
+offset_right = 209.0
+offset_bottom = 14.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Warhammer2")]
+
+[node name="Warhammer1" type="Button" parent="OuterLayout" unique_id=9089059 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 37.0
+offset_right = 171.0
+offset_bottom = 65.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Warhammer2")]
+
+[node name="Warhammer2" type="Button" parent="OuterLayout" unique_id=1185220163 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 49.0
+offset_right = 209.0
+offset_bottom = 77.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Warhammer3"), NodePath("../Passive4")]
+
+[node name="Warhammer3" type="Button" parent="OuterLayout" unique_id=1794997026]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 62.0
+offset_right = 247.0
+offset_bottom = 90.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive4" type="Button" parent="OuterLayout" unique_id=1174833327 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 101.0
+offset_right = 172.0
+offset_bottom = 129.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Spear2")]
+
+[node name="Spear1" type="Button" parent="OuterLayout" unique_id=269020966 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 119.0
+offset_right = 111.0
+offset_bottom = 147.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Spear2")]
+
+[node name="Spear2" type="Button" parent="OuterLayout" unique_id=1271649119 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 152.0
+offset_right = 134.0
+offset_bottom = 180.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Spear3"), NodePath("../Passive5")]
+
+[node name="Spear3" type="Button" parent="OuterLayout" unique_id=1735254812]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 184.0
+offset_right = 158.0
+offset_bottom = 212.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive5" type="Button" parent="OuterLayout" unique_id=1558158642 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 171.0
+offset_right = 74.0
+offset_bottom = 199.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Bow2")]
+
+[node name="Bow1" type="Button" parent="OuterLayout" unique_id=1278322578 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 151.0
+offset_right = 14.0
+offset_bottom = 179.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Bow2")]
+
+[node name="Bow2" type="Button" parent="OuterLayout" unique_id=1049056692 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 191.0
+offset_right = 14.0
+offset_bottom = 219.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Bow3"), NodePath("../Passive6")]
+
+[node name="Bow3" type="Button" parent="OuterLayout" unique_id=1419246823]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 231.0
+offset_right = 14.0
+offset_bottom = 259.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive6" type="Button" parent="OuterLayout" unique_id=457294689 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -74.0
+offset_top = 171.0
+offset_right = -46.0
+offset_bottom = 199.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Familiar2")]
+
+[node name="Familiar1" type="Button" parent="OuterLayout" unique_id=1172083476 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -111.0
+offset_top = 119.0
+offset_right = -83.0
+offset_bottom = 147.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Familiar2")]
+
+[node name="Familiar2" type="Button" parent="OuterLayout" unique_id=501605690 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -134.0
+offset_top = 152.0
+offset_right = -106.0
+offset_bottom = 180.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Familiar3"), NodePath("../Passive7")]
+
+[node name="Familiar3" type="Button" parent="OuterLayout" unique_id=699252718]
+layout_mode = 0
+offset_left = -158.0
+offset_top = 184.0
+offset_right = -130.0
+offset_bottom = 212.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive7" type="Button" parent="OuterLayout" unique_id=1232111165 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -172.0
+offset_top = 101.0
+offset_right = -144.0
+offset_bottom = 129.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Staff2")]
+
+[node name="Staff1" type="Button" parent="OuterLayout" unique_id=1295809436 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -171.0
+offset_top = 37.0
+offset_right = -143.0
+offset_bottom = 65.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Staff2")]
+
+[node name="Staff2" type="Button" parent="OuterLayout" unique_id=488745092 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -209.0
+offset_top = 49.0
+offset_right = -181.0
+offset_bottom = 77.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Staff3"), NodePath("../Passive8")]
+
+[node name="Staff3" type="Button" parent="OuterLayout" unique_id=253210418]
+layout_mode = 0
+offset_left = -247.0
+offset_top = 62.0
+offset_right = -219.0
+offset_bottom = 90.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive8" type="Button" parent="OuterLayout" unique_id=1107111138 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -209.0
+offset_top = -14.0
+offset_right = -181.0
+offset_bottom = 14.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Shield2")]
+
+[node name="Shield1" type="Button" parent="OuterLayout" unique_id=648905326 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -171.0
+offset_top = -65.0
+offset_right = -143.0
+offset_bottom = -37.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Shield2")]
+
+[node name="Shield2" type="Button" parent="OuterLayout" unique_id=237444428 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -209.0
+offset_top = -77.0
+offset_right = -181.0
+offset_bottom = -49.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Shield3"), NodePath("../Passive9")]
+
+[node name="Shield3" type="Button" parent="OuterLayout" unique_id=1475579561]
+layout_mode = 0
+offset_left = -247.0
+offset_top = -90.0
+offset_right = -219.0
+offset_bottom = -62.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive9" type="Button" parent="OuterLayout" unique_id=1286088908 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -172.0
+offset_top = -129.0
+offset_right = -144.0
+offset_bottom = -101.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Summon2")]
+
+[node name="Summon1" type="Button" parent="OuterLayout" unique_id=1774227885 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -111.0
+offset_top = -147.0
+offset_right = -83.0
+offset_bottom = -119.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Summon2")]
+
+[node name="Summon2" type="Button" parent="OuterLayout" unique_id=555533007 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -134.0
+offset_top = -180.0
+offset_right = -106.0
+offset_bottom = -152.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Summon3"), NodePath("../Passive10")]
+
+[node name="Summon3" type="Button" parent="OuterLayout" unique_id=901105600]
+layout_mode = 0
+offset_left = -158.0
+offset_top = -212.0
+offset_right = -130.0
+offset_bottom = -184.0
+script = ExtResource("5_skillbtn")
+
+[node name="Passive10" type="Button" parent="OuterLayout" unique_id=833313823 node_paths=PackedStringArray("ConnectedSkills")]
+layout_mode = 0
+offset_left = -74.0
+offset_top = -199.0
+offset_right = -46.0
+offset_bottom = -171.0
+script = ExtResource("5_skillbtn")
+ConnectedSkills = [NodePath("../Dagger2")]

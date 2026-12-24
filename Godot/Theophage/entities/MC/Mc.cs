@@ -1,5 +1,6 @@
 using Godot;
-
+using System;
+using System.Collections.Generic;
 public partial class Mc : CharacterBody3D
 {
     // Input
@@ -32,7 +33,16 @@ public partial class Mc : CharacterBody3D
     [Export] public int Experience = 0;
     [Export] public int BaseCost = 10;
     [Export] public int step = 5;
-    private int _experienceToNextLevel => BaseCost + step * (Level - 1);
+    public int ExperienceToNextLevel => BaseCost + step * (Level - 1);
+
+    [ExportGroup("Stats")]
+    [Export] public int MaxHp = 100;
+    public int Hp { get; private set; }
+    [Export] public int Dmg = 1;
+
+
+
+    public List<string> AbsorbedFata = new();
 
 
     private float _blinkCooldownLeft;
@@ -56,6 +66,7 @@ public partial class Mc : CharacterBody3D
     public override void _Ready()
     {
         AddToGroup(PlayerGroup);
+        Hp = MaxHp;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -110,7 +121,7 @@ public partial class Mc : CharacterBody3D
     public void GainExperience(int amount)
     {
         Experience += amount;
-        if(Experience >= _experienceToNextLevel)
+        if(Experience >= ExperienceToNextLevel)
         {
             LevelUp();
         }
@@ -118,8 +129,9 @@ public partial class Mc : CharacterBody3D
 
     private void LevelUp()
     {
-        Experience -= _experienceToNextLevel;
+        Experience -= ExperienceToNextLevel;
         Level++;
         GD.Print($"Level Up! New Level: {Level}");
+
     }
 }

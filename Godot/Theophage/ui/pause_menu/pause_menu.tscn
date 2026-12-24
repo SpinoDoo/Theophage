@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cffp347y5f5j1"]
+
+[ext_resource type="Script" uid="uid://lmnhldt4fpon" path="res://PauseMenu.cs" id="1_mnjdh"]
+[ext_resource type="PackedScene" uid="uid://f5n1tca2s0rl" path="res://ui/pause_menu/Map/mapp.tscn" id="2_b4b0p"]
+[ext_resource type="PackedScene" uid="uid://bcoxr1xi6044h" path="res://ui/pause_menu/Skill Tree/skill_tree.tscn" id="3_c3jo5"]
+[ext_resource type="PackedScene" uid="uid://d3cw7fx772uq6" path="res://ui/pause_menu/Settings/settings_tab.tscn" id="4_uraes"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1460385410]
+script = ExtResource("1_mnjdh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1846819077]
+modulate = Color(1, 1, 1, 0.74509805)
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19434929, 0.19434926, 0.19434926, 1)
+
+[node name="Mapp" parent="." unique_id=1452135134 instance=ExtResource("2_b4b0p")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -21.5
+offset_bottom = 21.5
+
+[node name="SkillTree" parent="." unique_id=1529763509 instance=ExtResource("3_c3jo5")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="SettingsTab" parent="." unique_id=1254410567 instance=ExtResource("4_uraes")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="TabBar" type="HBoxContainer" parent="." unique_id=1010378954]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 16.0
+offset_right = 180.0
+offset_bottom = 56.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="SkillTreeButton" type="Button" parent="TabBar" unique_id=998493212]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Skill Tree"
+
+[node name="MapButton" type="Button" parent="TabBar" unique_id=1419557778]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Map"
+
+[node name="SettingsButton" type="Button" parent="TabBar" unique_id=1422588525]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Settings"

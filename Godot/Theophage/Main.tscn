@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://entities/MC/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://entities/enemy/enemy.tscn" id="2_enemy"]
+[ext_resource type="PackedScene" uid="uid://cffp347y5f5j1" path="res://ui/pause_menu/pause_menu.tscn" id="3_r0du0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_main"]
 
@@ -21,6 +22,7 @@ material = SubResource("StandardMaterial3D_floor")
 size = Vector2(40, 40)
 
 [node name="Main" type="Node3D" unique_id=2060897269]
+process_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=50709486]
 environment = SubResource("Environment_main")
@@ -44,3 +46,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4)
 
 [node name="Enemy3" parent="." unique_id=1014200400 instance=ExtResource("2_enemy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="PauseMenu" parent="." unique_id=1460385410 instance=ExtResource("3_r0du0")]
+process_mode = 3
