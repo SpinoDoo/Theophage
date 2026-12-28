@@ -138,6 +138,7 @@ offset_top = -196.0
 offset_right = 154.0
 offset_bottom = -112.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Sword" type="Button" parent="MiddleLayout" unique_id=299135623]
 layout_mode = 0
@@ -146,6 +147,7 @@ offset_top = -101.0
 offset_right = 223.0
 offset_bottom = -17.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Warhammer" type="Button" parent="MiddleLayout" unique_id=156949461]
 layout_mode = 0
@@ -154,6 +156,7 @@ offset_top = 17.0
 offset_right = 223.0
 offset_bottom = 101.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Spear" type="Button" parent="MiddleLayout" unique_id=1781896305]
 layout_mode = 0
@@ -162,6 +165,7 @@ offset_top = 112.0
 offset_right = 154.0
 offset_bottom = 196.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Bow" type="Button" parent="MiddleLayout" unique_id=1296970591]
 layout_mode = 0
@@ -170,6 +174,7 @@ offset_top = 148.0
 offset_right = 42.0
 offset_bottom = 232.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Familiar" type="Button" parent="MiddleLayout" unique_id=88520014]
 layout_mode = 0
@@ -178,6 +183,7 @@ offset_top = 112.0
 offset_right = -70.0
 offset_bottom = 196.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Staff" type="Button" parent="MiddleLayout" unique_id=1259112456]
 layout_mode = 0
@@ -186,6 +192,7 @@ offset_top = 17.0
 offset_right = -139.0
 offset_bottom = 101.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Shield" type="Button" parent="MiddleLayout" unique_id=1246909809]
 layout_mode = 0
@@ -194,6 +201,7 @@ offset_top = -101.0
 offset_right = -139.0
 offset_bottom = -17.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Summon" type="Button" parent="MiddleLayout" unique_id=108087384]
 layout_mode = 0
@@ -202,6 +210,7 @@ offset_top = -196.0
 offset_right = -70.0
 offset_bottom = -112.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="Info" type="Label" parent="MiddleLayout" unique_id=368661455]
 layout_mode = 0
