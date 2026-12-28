@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cffp347y5f5j1"]
 
-[ext_resource type="Script" uid="uid://lmnhldt4fpon" path="res://PauseMenu.cs" id="1_mnjdh"]
+[ext_resource type="Script" uid="uid://lmnhldt4fpon" path="res://ui/pause_menu/PauseMenu.cs" id="1_mnjdh"]
 [ext_resource type="PackedScene" uid="uid://f5n1tca2s0rl" path="res://ui/pause_menu/Map/mapp.tscn" id="2_b4b0p"]
 [ext_resource type="PackedScene" uid="uid://bcoxr1xi6044h" path="res://ui/pause_menu/Skill Tree/skill_tree.tscn" id="3_c3jo5"]
 [ext_resource type="PackedScene" uid="uid://d3cw7fx772uq6" path="res://ui/pause_menu/Settings/settings_tab.tscn" id="4_uraes"]

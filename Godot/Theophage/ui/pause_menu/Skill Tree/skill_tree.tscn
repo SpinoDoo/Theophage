@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bcoxr1xi6044h"]
 
 [ext_resource type="Script" uid="uid://25qvopvp5byx" path="res://ui/pause_menu/Skill Tree/SkillTree.cs" id="1_ts7rk"]
-[ext_resource type="Script" uid="uid://qqll5q70hu5d" path="res://ui/pause_menu/Skill Tree/InnerLayout.cs" id="2_da4mn"]
-[ext_resource type="Script" uid="uid://c2uniddct5vey" path="res://ui/pause_menu/Skill Tree/MiddleLayout.cs" id="3_odais"]
-[ext_resource type="Script" path="res://ui/pause_menu/Skill Tree/OuterLayout.cs" id="4_outer"]
-[ext_resource type="Script" path="res://ui/pause_menu/Skill Tree/SkillButton.cs" id="5_skillbtn"]
-[ext_resource type="Theme" path="res://ui/pause_menu/Skill Tree/round_button.tres" id="6_round"]
-[ext_resource type="Script" path="res://ui/pause_menu/Skill Tree/CharacterPreview.cs" id="7_preview"]
+[ext_resource type="Script" uid="uid://qqll5q70hu5d" path="res://ui/pause_menu/Skill Tree/Inner/InnerLayout.cs" id="2_da4mn"]
+[ext_resource type="Script" uid="uid://c2uniddct5vey" path="res://ui/pause_menu/Skill Tree/Middle/MiddleLayout.cs" id="3_odais"]
+[ext_resource type="Script" uid="uid://d0a574oxvvlh" path="res://ui/pause_menu/Skill Tree/Outer/OuterLayout.cs" id="4_outer"]
+[ext_resource type="Script" uid="uid://b2gfik2f2vhe4" path="res://ui/pause_menu/Skill Tree/Outer/SkillButton.cs" id="5_skillbtn"]
+[ext_resource type="Script" uid="uid://bhb5dcxegywvg" path="res://ui/pause_menu/Skill Tree/Middle/WeaponPassives.cs" id="6_driia"]
+[ext_resource type="Theme" uid="uid://bqhmtk1uqrq5c" path="res://ui/pause_menu/Skill Tree/round_button.tres" id="6_round"]
+[ext_resource type="Script" uid="uid://c2br1w8ymgxra" path="res://ui/pause_menu/Skill Tree/Inner/CharacterPreview.cs" id="7_preview"]
 
 [sub_resource type="Environment" id="Environment_preview"]
 ambient_light_source = 2
@@ -84,7 +85,6 @@ offset_left = 85.0
 offset_top = 45.0
 offset_right = 235.0
 offset_bottom = 68.0
-horizontal_alignment = 0
 
 [node name="Xp" type="Label" parent="InnerLayout" unique_id=1393523018]
 layout_mode = 0
@@ -92,7 +92,6 @@ offset_left = 85.0
 offset_top = -70.0
 offset_right = 235.0
 offset_bottom = -47.0
-horizontal_alignment = 0
 
 [node name="Level" type="Label" parent="InnerLayout" unique_id=100986905]
 layout_mode = 0
@@ -130,6 +129,7 @@ offset_top = -232.0
 offset_right = 42.0
 offset_bottom = -148.0
 autowrap_mode = 2
+script = ExtResource("6_driia")
 
 [node name="ClockOnChain" type="Button" parent="MiddleLayout" unique_id=828093739]
 layout_mode = 0
