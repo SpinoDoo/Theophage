@@ -23,6 +23,8 @@ public partial class Dagger : Weapon
     private Area3D _endingLight;
     private Area3D _endingHeavy;
 
+    
+    
     public override void _Ready()
     {
         _light = GetNode<Area3D>("Light");
@@ -34,27 +36,29 @@ public partial class Dagger : Weapon
         SetHalfCircle(_heavy, SweepRadius);
         SetBox(_endingLight, ThrowLength, ThrowWidth);
         SetBox(_endingHeavy, DashStabLength, DashStabWidth);
+
+        Effects.Add(new Crit());
     }
 
     // Light: 3 szúrás előre
     public override void Light(WeaponHolder holder, Vector3 direction)
     {
-        holder.Hit(_light, direction, 1, windup: 0.1f, step: 7f);
-        holder.Hit(_light, direction, 1, windup: 0.1f, delay: 0.1f, step: 7f);
-        holder.Hit(_light, direction, 1, windup: 0.1f, delay: 0.1f, step: 7f);
+        holder.Hit(_light, direction, 1, windup: 0.1f, step: 7f, ratio: 0.33f);
+        holder.Hit(_light, direction, 1, windup: 0.1f, delay: 0.1f, step: 7f, ratio: 0.33f);
+        holder.Hit(_light, direction, 1, windup: 0.1f, delay: 0.1f, step: 7f, ratio: 0.33f);
     }
 
     // Heavy: félhold söprés, lassabb
     public override void Heavy(WeaponHolder holder, Vector3 direction)
     {
-        holder.Hit(_heavy, direction, 2, windup: 0.2f, step: 10f);
+        holder.Hit(_heavy, direction, 2, windup: 0.2f, step: 10f, ratio: 1f);
     }
 
     // Kombózáró L: eldobja a pengéket (hangsúlyosan nagyobb dobás)
     public override void EndingL(WeaponHolder holder, Vector3 direction, bool emphasized)
     {
         holder.Hit(_endingLight, direction, emphasized ? 4 : 3, windup: 0.25f,
-                   scale: emphasized ? 1.3f : 1f);
+                   scale: emphasized ? 1.3f : 1f, ratio: 1f);
     }
 
     // Kombózáró H: nagy, gyors előreugrás, a végén szúrás
@@ -63,6 +67,6 @@ public partial class Dagger : Weapon
         holder.Hit(_endingHeavy, direction, emphasized ? 5 : 4,
                    windup: emphasized ? 0.35f : 0.3f,
                    step: emphasized ? 28f : 23f,
-                   scale: emphasized ? 1.3f : 1f);
+                   scale: emphasized ? 1.3f : 1f, ratio: 1f);
     }
 }

@@ -45,16 +45,16 @@ public partial class ClockOnChain : Weapon
     // Light: kidobja a láncot, a súly a végén nagyot üt, visszahúzáskor kisebbet
     public override void Light(WeaponHolder holder, Vector3 direction)
     {
-        holder.Hit(_lightFirst, direction, 1, windup: 0.15f);
-        holder.Hit(_lightSecond, direction, 4, windup: 0.05f);
-        holder.Hit(_lightFirst, direction, 1, windup: 0.1f, delay: 0.1f);
+        holder.Hit(_lightFirst, direction, 1, windup: 0.15f,ratio: 0.17f);
+        holder.Hit(_lightSecond, direction, 4, windup: 0.05f, ratio: 0.67f);
+        holder.Hit(_lightFirst, direction, 1, windup: 0.1f, delay: 0.1f, ratio: 0.17f);
     }
 
     // Heavy: Darius Q, a belső kör nagyobbat sebez
     public override void Heavy(WeaponHolder holder, Vector3 direction)
     {
         holder.Hit(_heavy, direction, 2, windup: 0.35f,
-                   sweetSpotRadius: SweetSpotRadius, sweetSpotDamage: 4);
+                   sweetSpotRadius: SweetSpotRadius, sweetSpotDamage: 4, ratio: 1f);
     }
 
     // Kombózáró L: nagy Darius Q
@@ -62,7 +62,7 @@ public partial class ClockOnChain : Weapon
     {
         holder.Hit(_endingLight, direction, 2, windup: 0.4f,
                    scale: emphasized ? 1.3f : 1f,
-                   sweetSpotRadius: EndingSweetSpotRadius, sweetSpotDamage: emphasized ? 6 : 5);
+                   sweetSpotRadius: EndingSweetSpotRadius, sweetSpotDamage: emphasized ? 6 : 5, ratio: 1f);
     }
 
     // Kombózáró H: a súlyt az egérhez csapja, de legfeljebb a Darius kör széléig
@@ -77,6 +77,6 @@ public partial class ClockOnChain : Weapon
         // A scale a távolságot is nagyítja, ezért elosztjuk vele, hogy pontosan az egérnél legyen
         SetCircle(_endingHeavy, ImpactRadius, distance / scale);
 
-        holder.Hit(_endingHeavy, direction, emphasized ? 6 : 5, windup: 0.45f, scale: scale);
+        holder.Hit(_endingHeavy, direction, emphasized ? 6 : 5, windup: 0.45f, scale: scale, ratio: 1f);
     }
 }

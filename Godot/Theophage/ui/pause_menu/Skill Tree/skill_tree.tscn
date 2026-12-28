@@ -203,6 +203,11 @@ offset_right = -70.0
 offset_bottom = -112.0
 autowrap_mode = 2
 
+[node name="Info" type="Label" parent="MiddleLayout" unique_id=368661455]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="OuterLayout" type="Control" parent="." unique_id=1139265956]
 layout_mode = 1
 anchors_preset = 8

@@ -48,6 +48,7 @@ public partial class WeaponHolder : Node3D
         public float Scale = 1f;        // a hitbox nagyítása
         public float SweetSpotRadius;   // ennél közelebb a játékoshoz: SweetSpotDamage (0 = nincs)
         public int SweetSpotDamage;
+        public float Ratio = 1f;
     }
 
     // Az ütések sora
@@ -238,7 +239,7 @@ public partial class WeaponHolder : Node3D
 
     public void Hit(Area3D area, Vector3 direction, int damage,
                     float windup = 0.1f, float delay = 0f, float step = 0f, float scale = 1f,
-                    float sweetSpotRadius = 0f, int sweetSpotDamage = 0)
+                    float sweetSpotRadius = 0f, int sweetSpotDamage = 0, float ratio = 1f)
     {
         _queue.Add(new HitInfo
         {
@@ -251,6 +252,7 @@ public partial class WeaponHolder : Node3D
             Scale = scale,
             SweetSpotRadius = sweetSpotRadius,
             SweetSpotDamage = sweetSpotDamage,
+            Ratio = ratio
         });
     }
 
@@ -342,7 +344,19 @@ public partial class WeaponHolder : Node3D
             if (hit.SweetSpotRadius > 0 && vector.Length() <= hit.SweetSpotRadius * hit.Scale)
                 damage = hit.SweetSpotDamage;
 
+            Weapon weapon = hit.Area.GetParent<Weapon>();
+
+            foreach (WeaponEffect effect in weapon.Effects)
+            { 
+                damage = effect.ModifyDamage(damage);
+            }
+            damage += Mathf.RoundToInt(Mc.Instance.Dmg * hit.Ratio);
+
             enemy.TakeDamage(damage);
+            foreach(WeaponEffect effect in weapon.Effects)
+            {
+                effect.OnHit(enemy, damage);
+            }
             enemy.ApplyKnockback(vector.Normalized() * Knockback);
         }
 

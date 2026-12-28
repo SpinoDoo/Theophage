@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 
 public abstract partial class Weapon : Node3D
@@ -16,6 +17,8 @@ public abstract partial class Weapon : Node3D
 
     protected const float HitboxHeight = 2f;
     private const float TelegraphY = 0.05f;
+
+    public List<WeaponEffect> Effects = new ();
 
     // Rectangle
     protected static void SetBox(Area3D area, float length, float width)
