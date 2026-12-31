@@ -1,12 +1,10 @@
 using Godot;
 
-// Jelenet: ClockOnChain (Node3D) → LightFirst, LightSecond, Heavy, EndingLight, EndingHeavy (Area3D-k)
-// Mindegyik alatt egy CollisionShape3D. A méretet és a helyet a kód állítja be (méterben).
 public partial class ClockOnChain : Weapon
 {
     public override int EndingOrder => 2;
 
-    // Hitbox méretek
+    // Hitbox sizes
     [ExportGroup("Hitboxes")]
     [Export] public float ChainLength = 4.4f;
     [Export] public float ChainWidth = 0.36f;
@@ -15,12 +13,12 @@ public partial class ClockOnChain : Weapon
     [Export] public float EndingDariusRadius = 3.6f;
     [Export] public float ImpactRadius = 1.4f;
 
-    // Sweet spot: ennél közelebb a játékoshoz nagyobb a sebzés
+    // Sweet spot
     [ExportGroup("Sweet spot")]
     [Export] public float SweetSpotRadius = 1.4f;
     [Export] public float EndingSweetSpotRadius = 1.7f;
 
-    // Hitboxok
+    // Hitboxes
     private Area3D _lightFirst;
     private Area3D _lightSecond;
     private Area3D _heavy;
@@ -45,7 +43,7 @@ public partial class ClockOnChain : Weapon
         Effects.Add(new Crit() { Chance = 0f, Multiplier = 2f });
     }
 
-    // Light: kidobja a láncot, a súly a végén nagyot üt, visszahúzáskor kisebbet
+    // Light
     public override void Light(WeaponHolder holder, Vector3 direction)
     {
         holder.Hit(_lightFirst, direction, 1, windup: 0.15f,ratio: 0.17f);
@@ -53,14 +51,14 @@ public partial class ClockOnChain : Weapon
         holder.Hit(_lightFirst, direction, 1, windup: 0.1f, delay: 0.1f, ratio: 0.17f);
     }
 
-    // Heavy: Darius Q, a belső kör nagyobbat sebez
+    // Heavy
     public override void Heavy(WeaponHolder holder, Vector3 direction)
     {
         holder.Hit(_heavy, direction, 2, windup: 0.35f,
                    sweetSpotRadius: SweetSpotRadius, sweetSpotDamage: 4, ratio: 1f);
     }
 
-    // Kombózáró L: nagy Darius Q
+    // Ending Light
     public override void EndingL(WeaponHolder holder, Vector3 direction, bool emphasized)
     {
         holder.Hit(_endingLight, direction, 2, windup: 0.4f,
@@ -68,7 +66,7 @@ public partial class ClockOnChain : Weapon
                    sweetSpotRadius: EndingSweetSpotRadius, sweetSpotDamage: emphasized ? 6 : 5, ratio: 1f);
     }
 
-    // Kombózáró H: a súlyt az egérhez csapja, de legfeljebb a Darius kör széléig
+    // Ending Heavy
     public override void EndingH(WeaponHolder holder, Vector3 direction, bool emphasized)
     {
         float scale = emphasized ? 1.4f : 1f;
@@ -77,7 +75,6 @@ public partial class ClockOnChain : Weapon
         toMouse.Y = 0;
         float distance = Mathf.Min(toMouse.Length(), DariusRadius);
 
-        // A scale a távolságot is nagyítja, ezért elosztjuk vele, hogy pontosan az egérnél legyen
         SetCircle(_endingHeavy, ImpactRadius, distance / scale);
 
         holder.Hit(_endingHeavy, direction, emphasized ? 6 : 5, windup: 0.45f, scale: scale, ratio: 1f);

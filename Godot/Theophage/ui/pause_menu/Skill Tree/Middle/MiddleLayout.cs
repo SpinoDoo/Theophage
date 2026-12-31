@@ -3,7 +3,6 @@ using System;
 
 public partial class MiddleLayout : Control
 {
-	// Called when the node enters the scene tree for the first time.
 	private Button _dagger;
 	private Button _clockOnChain;
 	private Button _sword;
@@ -31,7 +30,6 @@ public partial class MiddleLayout : Control
         _summon = GetNode<Button>("Summon");
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
         if (!IsVisibleInTree()) return;

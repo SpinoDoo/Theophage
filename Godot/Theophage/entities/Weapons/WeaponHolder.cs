@@ -8,11 +8,11 @@ public partial class WeaponHolder : Node3D
 
     public static WeaponHolder Instance { get; private set; }
 
-    // A két slot: a WeaponHolder első két gyereke (a sorrend a jelenetfában számít)
+    // Slots
     public Weapon First { get; private set; }
     public Weapon Second { get; private set; }
 
-    // Időzítés
+    // Timing
     [ExportGroup("Timing")]
     [Export] public float LightStepTime = 0.25f;
     [Export] public float HeavyStepTime = 0.45f;
@@ -26,49 +26,46 @@ public partial class WeaponHolder : Node3D
     private float _cooldownTimer;
     private float _recoveryTimer;
 
-    public bool CanAttack => _cooldownTimer <= 0 && _current == null && _queue.Count == 0;
-    public bool IsBusy => _current != null || _queue.Count > 0 || _recoveryTimer > 0;
+    public bool CanAttack => _cooldownTimer <= 0 && _queue.Count == 0;
+    public bool IsBusy => _queue.Count > 0 || _recoveryTimer > 0;
 
-    // Kombó
+    // Combo
     private string _comboStep = "";
 
-    // Input buffer
+    // Buffer
     private char _bufferedInput;
     private float _bufferTimer;
 
-    // Egy felírt ütés („cetli”). Csak a WeaponHolder használja, ezért van itt belül.
+    // Hit info
     private class HitInfo
     {
-        public Area3D Area;             // a hitbox; null = csak várakozás
+        public Area3D Area;
         public Vector3 Direction;
         public int Damage;
-        public float Delay;             // ennyit vár az előző ütés után
-        public float Windup;            // ennyi ideig pirosodik a találat előtt
-        public float Step;              // előrelépés sebessége (0 = megáll)
-        public float Scale = 1f;        // a hitbox nagyítása
-        public float SweetSpotRadius;   // ennél közelebb a játékoshoz: SweetSpotDamage (0 = nincs)
+        public float Delay;
+        public float Windup;
+        public float WindupLeft;
+        public bool Started;
+        public float Step;
+        public float Scale;
+        public float SweetSpotRadius;
         public int SweetSpotDamage;
-        public float Ratio = 1f;
+        public float Ratio;
     }
 
-    // Az ütések sora
-    private readonly List<HitInfo> _queue = new();
-    private HitInfo _current;
-    private bool _started;
-    private float _delayTimer;
-    private float _windupTimer;
+    // Queue
+    private List<HitInfo> _queue = new();
 
-    // Villanás a találat után
+    // Flash
     private const float FlashTime = 0.12f;
     private float _flashTimer;
 
-    // Az egér iránya, ha épp nem lehet kiszámolni
+    // Mouse
     private Vector3 _lastDirection = Vector3.Right;
 
-    // Rajzolás: a talajon látszó előrejelzés
+    // Telegraph
     private MeshInstance3D _shownTelegraph;
     private MeshInstance3D _sweetSpot;
-    private StandardMaterial3D _sweetSpotMaterial;
 
     public override void _EnterTree()
     {
@@ -86,7 +83,6 @@ public partial class WeaponHolder : Node3D
         First = GetChild<Weapon>(0);
         Second = GetChild<Weapon>(1);
 
-        // A fegyverek a játékos közepén legyenek, torzítás nélkül
         First.Position = Vector3.Zero;
         First.Scale = Vector3.One;
         Second.Position = Vector3.Zero;
@@ -99,47 +95,43 @@ public partial class WeaponHolder : Node3D
     {
         float dt = (float)delta;
 
-        // Timerek
-        if (_cooldownTimer > 0)
-            _cooldownTimer -= dt;
+        _cooldownTimer -= dt;
+        _recoveryTimer -= dt;
+        _bufferTimer -= dt;
 
-        if (_recoveryTimer > 0)
-            _recoveryTimer -= dt;
-
-        // Input: felírja
-        if (Input.IsActionJustPressed(LightInput))
-            BufferInput('L');
-        else if (Input.IsActionJustPressed(HeavyInput))
-            BufferInput('H');
-
-        // Buffer: ha lehet ütni, indítja
-        if (_bufferTimer > 0)
-        {
-            _bufferTimer -= dt;
-            if (CanAttack)
-            {
-                _bufferTimer = 0;
-                OnInput(_bufferedInput);
-            }
-        }
-
-        // Ütések sora
+        ReadInput();
+        TryAttack();
         UpdateQueue(dt);
+        UpdateFlash(dt);
+    }
 
-        // Villanás
-        if (_flashTimer > 0)
+    // Input
+
+    private void ReadInput()
+    {
+        if (Input.IsActionJustPressed(LightInput))
         {
-            _flashTimer -= dt;
-            if (_flashTimer <= 0)
-                HideTelegraph();
+            _bufferedInput = 'L';
+            _bufferTimer = InputBuffer;
+        }
+        else if (Input.IsActionJustPressed(HeavyInput))
+        {
+            _bufferedInput = 'H';
+            _bufferTimer = InputBuffer;
         }
     }
 
-    private void BufferInput(char input)
+    // Buffer
+    private void TryAttack()
     {
-        _bufferedInput = input;
-        _bufferTimer = InputBuffer;
+        if (_bufferTimer > 0 && CanAttack)
+        {
+            _bufferTimer = 0;
+            OnInput(_bufferedInput);
+        }
     }
+
+    // Combo
 
     private void OnInput(char input)
     {
@@ -147,33 +139,35 @@ public partial class WeaponHolder : Node3D
 
         if (_comboStep.Length == 0)
         {
-            // 1. ütés: az 1. slot fegyvere
-            UseNormal(First, input, direction);
-            _comboStep += input;
-            _cooldownTimer = input == 'L' ? LightStepTime : HeavyStepTime;
+            // First attack
+            NormalAttack(First, input, direction);
         }
         else if (_comboStep.Length == 1)
         {
-            // 2. ütés: a 2. slot fegyvere
-            UseNormal(Second, input, direction);
-            _comboStep += input;
-            _cooldownTimer = input == 'L' ? LightStepTime : HeavyStepTime;
+            // Second attack
+            NormalAttack(Second, input, direction);
         }
         else
         {
-            // 3. ütés: a kombózáró
+            // Ending
             ComboEnding(direction);
-            _comboStep = "";
-            _cooldownTimer = EndingCooldown;
         }
     }
 
-    private void UseNormal(Weapon weapon, char input, Vector3 direction)
+    private void NormalAttack(Weapon weapon, char input, Vector3 direction)
     {
         if (input == 'L')
+        {
             weapon.Light(this, direction);
+            _cooldownTimer = LightStepTime;
+        }
         else
+        {
             weapon.Heavy(this, direction);
+            _cooldownTimer = HeavyStepTime;
+        }
+
+        _comboStep += input;
     }
 
     private void ComboEnding(Vector3 direction)
@@ -181,7 +175,6 @@ public partial class WeaponHolder : Node3D
         char firstInput = _comboStep[0];
         char secondInput = _comboStep[1];
 
-        // A kisebb EndingOrder jön előbb, a hangsúly mindig az 1. sloté
         if (First.EndingOrder <= Second.EndingOrder)
         {
             PlayEnding(First, firstInput, direction, true);
@@ -194,6 +187,9 @@ public partial class WeaponHolder : Node3D
             Wait(EndingGap);
             PlayEnding(First, firstInput, direction, true);
         }
+
+        _comboStep = "";
+        _cooldownTimer = EndingCooldown;
     }
 
     private void PlayEnding(Weapon weapon, char input, Vector3 direction, bool emphasized)
@@ -204,124 +200,121 @@ public partial class WeaponHolder : Node3D
             weapon.EndingH(this, direction, emphasized);
     }
 
-    // Az egér: egy sugár a kamerából a talaj síkjára
+    // Mouse
 
-    // Az a pont a talajon (a játékos magasságában), ahová az egér mutat
     public Vector3 MouseGroundPoint()
     {
         Camera3D camera = GetViewport().GetCamera3D();
-        if (camera == null)
-            return GlobalPosition + _lastDirection;
-
         Vector2 mouse = GetViewport().GetMousePosition();
+
         Vector3 from = camera.ProjectRayOrigin(mouse);
         Vector3 rayDirection = camera.ProjectRayNormal(mouse);
 
         Plane ground = new Plane(Vector3.Up, GlobalPosition.Y);
         Vector3? point = ground.IntersectsRay(from, rayDirection);
 
-        return point ?? GlobalPosition + _lastDirection;
+        if (point == null)
+            return GlobalPosition + _lastDirection;
+
+        return point.Value;
     }
 
-    // Az egér iránya a játékostól, a talaj síkjában, 1 hosszú
     private Vector3 MouseDirection()
     {
         Vector3 toMouse = MouseGroundPoint() - GlobalPosition;
         toMouse.Y = 0;
 
-        if (toMouse.LengthSquared() > 0.0001f)
+        if (toMouse.Length() > 0.01f)
             _lastDirection = toMouse.Normalized();
 
         return _lastDirection;
     }
 
-    // Eszközök a fegyvereknek
+    // Hit
 
     public void Hit(Area3D area, Vector3 direction, int damage,
                     float windup = 0.1f, float delay = 0f, float step = 0f, float scale = 1f,
                     float sweetSpotRadius = 0f, int sweetSpotDamage = 0, float ratio = 1f)
     {
-        _queue.Add(new HitInfo
-        {
-            Area = area,
-            Direction = direction,
-            Damage = damage,
-            Windup = windup,
-            Delay = delay,
-            Step = step,
-            Scale = scale,
-            SweetSpotRadius = sweetSpotRadius,
-            SweetSpotDamage = sweetSpotDamage,
-            Ratio = ratio
-        });
+        HitInfo hit = new HitInfo();
+        hit.Area = area;
+        hit.Direction = direction;
+        hit.Damage = damage;
+        hit.Windup = windup;
+        hit.WindupLeft = windup;
+        hit.Delay = delay;
+        hit.Step = step;
+        hit.Scale = scale;
+        hit.SweetSpotRadius = sweetSpotRadius;
+        hit.SweetSpotDamage = sweetSpotDamage;
+        hit.Ratio = ratio;
+
+        _queue.Add(hit);
     }
 
+    // Wait
     public void Wait(float seconds)
     {
-        _queue.Add(new HitInfo { Delay = seconds });
+        HitInfo wait = new HitInfo();
+        wait.Delay = seconds;
+
+        _queue.Add(wait);
     }
 
     public void Lunge(Vector3 direction, float speed)
     {
-        // Csak vízszintesen löki, a zuhanást (Y) nem bántja
         CharacterBody3D player = GetParent<CharacterBody3D>();
         player.Velocity = new Vector3(direction.X * speed, player.Velocity.Y, direction.Z * speed);
     }
 
-    // A sor lejátszása: várakozás → windup → találat → következő
+    // Queue
 
     private void UpdateQueue(float dt)
     {
-        // Ha nincs folyamatban semmi, jön a következő a sorból
-        if (_current == null)
-        {
-            if (_queue.Count == 0)
-                return;
+        if (_queue.Count == 0)
+            return;
 
-            _current = _queue[0];
+        HitInfo hit = _queue[0];
+
+        // Delay
+        if (hit.Delay > 0)
+        {
+            hit.Delay -= dt;
+            return;
+        }
+
+        // Wait only
+        if (hit.Area == null)
+        {
             _queue.RemoveAt(0);
-            _delayTimer = _current.Delay;
-            _started = false;
-        }
-
-        // 1. Várakozás
-        if (_delayTimer > 0)
-        {
-            _delayTimer -= dt;
             return;
         }
 
-        // Csak várakozás volt (Wait)
-        if (_current.Area == null)
+        // Start
+        if (!hit.Started)
         {
-            _current = null;
-            return;
+            hit.Started = true;
+            StartHit(hit);
         }
 
-        // 2. Windup indítása
-        if (!_started)
-        {
-            _started = true;
-            StartHit(_current);
-            _windupTimer = _current.Windup;
-        }
+        // Windup
+        hit.WindupLeft -= dt;
+        ShowWindup(hit);
 
-        // 3. Windup: pirosodik, a végén találat
-        _windupTimer -= dt;
-        ShowWindup(_current);
-
-        if (_windupTimer <= 0)
+        // Hit
+        if (hit.WindupLeft <= 0)
         {
-            Strike(_current);
-            _current = null;
+            Strike(hit);
+            _queue.RemoveAt(0);
         }
     }
 
     private void StartHit(HitInfo hit)
     {
-        // A fegyver a talaj síkjában az ütés irányába fordul (a +X néz az irányba)
-        Node3D weapon = hit.Area.GetParent<Node3D>();
-        weapon.Rotation = new Vector3(0, Mathf.Atan2(-hit.Direction.Z, hit.Direction.X), 0);
+        // Rotation
+        Weapon weapon = hit.Area.GetParent<Weapon>();
+        float angle = Vector3.Right.SignedAngleTo(hit.Direction, Vector3.Up);
+        weapon.Rotation = new Vector3(0, angle, 0);
 
         hit.Area.Scale = Vector3.One * hit.Scale;
         Lunge(hit.Direction, hit.Step);
@@ -330,80 +323,76 @@ public partial class WeaponHolder : Node3D
 
     private void Strike(HitInfo hit)
     {
+        // Damage
         foreach (Node3D body in hit.Area.GetOverlappingBodies())
         {
-            if (body is not Enemys enemy)
-                continue;
-
-            // A távolság a talaj síkjában (a magasság nem számít)
-            Vector3 vector = enemy.GlobalPosition - GlobalPosition;
-            vector.Y = 0;
-
-            // A belső körben (sweet spot) nagyobb a sebzés
-            int damage = hit.Damage;
-            if (hit.SweetSpotRadius > 0 && vector.Length() <= hit.SweetSpotRadius * hit.Scale)
-                damage = hit.SweetSpotDamage;
-
-            Weapon weapon = hit.Area.GetParent<Weapon>();
-
-            foreach (WeaponEffect effect in weapon.Effects)
-            { 
-                damage = effect.ModifyDamage(damage);
-            }
-            damage += Mathf.RoundToInt(Mc.Instance.Dmg * hit.Ratio);
-
-            enemy.TakeDamage(damage);
-            foreach(WeaponEffect effect in weapon.Effects)
-            {
-                effect.OnHit(enemy, damage);
-            }
-            enemy.ApplyKnockback(vector.Normalized() * Knockback);
+            if (body is Enemys enemy)
+                HitEnemy(hit, enemy);
         }
 
-        // Villanás
+        // Flash
         ShowTelegraph(hit.Area, new Color(1, 1, 1, 0.8f));
-        _sweetSpot.Visible = false;
         _flashTimer = FlashTime;
 
-        // Kombó közben a következő ütésig áll, a kombózáró után csak a Recovery ideig
-        _recoveryTimer = _comboStep.Length > 0 ? _cooldownTimer : Recovery;
+        // Recovery
+        if (_comboStep.Length > 0)
+            _recoveryTimer = _cooldownTimer;
+        else
+            _recoveryTimer = Recovery;
     }
 
-    // Rajzolás: minden hitbox alatt van egy „Telegraph” lap (a Weapon készíti), ezt színezzük
+    private void HitEnemy(HitInfo hit, Enemys enemy)
+    {
+        Weapon weapon = hit.Area.GetParent<Weapon>();
+
+        // Distance
+        Vector3 toEnemy = enemy.GlobalPosition - GlobalPosition;
+        toEnemy.Y = 0;
+
+        // Base damage
+        int damage = hit.Damage;
+        if (hit.SweetSpotRadius > 0 && toEnemy.Length() <= hit.SweetSpotRadius * hit.Scale)
+            damage = hit.SweetSpotDamage;
+
+        // Effects
+        foreach (WeaponEffect effect in weapon.Effects)
+            damage = effect.ModifyDamage(damage);
+
+        // Player damage
+        damage += Mathf.RoundToInt(Mc.Instance.Dmg * hit.Ratio);
+
+        enemy.TakeDamage(damage);
+
+        foreach (WeaponEffect effect in weapon.Effects)
+            effect.OnHit(enemy, damage);
+
+        enemy.ApplyKnockback(toEnemy.Normalized() * Knockback);
+    }
+
+    // Telegraph
 
     private void ShowWindup(HitInfo hit)
     {
-        float progress = 1f - _windupTimer / hit.Windup;
+        float progress = 1f - hit.WindupLeft / hit.Windup;
         ShowTelegraph(hit.Area, new Color(1, 0.15f, 0.15f, 0.6f * progress));
 
-        // Sweet spot: sárga belső kör a játékos körül
+        // Sweet spot
         if (hit.SweetSpotRadius > 0)
         {
             float radius = hit.SweetSpotRadius * hit.Scale;
             _sweetSpot.Visible = true;
             _sweetSpot.Scale = new Vector3(radius, 1, radius);
-            _sweetSpotMaterial.AlbedoColor = new Color(1, 0.9f, 0.2f, 0.45f * progress);
-        }
-        else
-        {
-            _sweetSpot.Visible = false;
+            SetColor(_sweetSpot, new Color(1, 0.9f, 0.2f, 0.45f * progress));
         }
     }
 
     private void ShowTelegraph(Area3D area, Color color)
     {
-        MeshInstance3D telegraph = area.GetNodeOrNull<MeshInstance3D>("Telegraph");
+        HideTelegraph();
 
-        // Az előzőleg mutatott lap eltűnik, ha másik hitbox jön
-        if (_shownTelegraph != null && _shownTelegraph != telegraph)
-            _shownTelegraph.Visible = false;
-
-        _shownTelegraph = telegraph;
-        if (telegraph == null)
-            return;
-
-        telegraph.Visible = true;
-        ((StandardMaterial3D)telegraph.MaterialOverride).AlbedoColor = color;
+        _shownTelegraph = area.GetNode<MeshInstance3D>("Telegraph");
+        _shownTelegraph.Visible = true;
+        SetColor(_shownTelegraph, color);
     }
 
     private void HideTelegraph()
@@ -411,29 +400,37 @@ public partial class WeaponHolder : Node3D
         if (_shownTelegraph != null)
             _shownTelegraph.Visible = false;
 
-        _shownTelegraph = null;
         _sweetSpot.Visible = false;
     }
 
-    // Egy 1 sugarú, lapos sárga kör; a méretét a Scale adja
+    private void SetColor(MeshInstance3D mesh, Color color)
+    {
+        StandardMaterial3D material = (StandardMaterial3D)mesh.MaterialOverride;
+        material.AlbedoColor = color;
+    }
+
+    // Flash
+    private void UpdateFlash(float dt)
+    {
+        if (_flashTimer > 0)
+        {
+            _flashTimer -= dt;
+            if (_flashTimer <= 0)
+                HideTelegraph();
+        }
+    }
+
+    // Sweet spot
     private void CreateSweetSpot()
     {
-        _sweetSpotMaterial = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-        };
+        CylinderMesh circle = new CylinderMesh();
+        circle.TopRadius = 1;
+        circle.BottomRadius = 1;
+        circle.Height = 0.01f;
 
-        _sweetSpot = new MeshInstance3D
-        {
-            Name = "SweetSpot",
-            Mesh = new CylinderMesh { TopRadius = 1, BottomRadius = 1, Height = 0.01f },
-            Position = new Vector3(0, 0.07f, 0),
-            Visible = false,
-            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-            MaterialOverride = _sweetSpotMaterial,
-        };
+        _sweetSpot = Weapon.CreateFlatMesh("SweetSpot");
+        _sweetSpot.Mesh = circle;
+        _sweetSpot.Position = new Vector3(0, 0.07f, 0);
 
         AddChild(_sweetSpot);
     }

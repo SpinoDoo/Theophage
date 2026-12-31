@@ -4,7 +4,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public partial class SkillButton : Button
 {
-    // The skills this one is connected to, set it in the Inspector
+    // Connections
     [Export] public SkillButton[] ConnectedSkills = Array.Empty<SkillButton>();
 
     [Export] public SkillDatas _data;
@@ -40,7 +40,7 @@ public partial class SkillButton : Button
 
     private void UnlockedSkill()
     {
-        Color color = new Color(0.5f, 0.5f, 0.5f); // Gray color
+        Color color = new Color(0.5f, 0.5f, 0.5f);
         this.Modulate = color;
 
     }

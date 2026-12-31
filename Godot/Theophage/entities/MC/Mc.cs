@@ -14,7 +14,7 @@ public partial class Mc : CharacterBody3D
 
     public static Mc Instance { get; private set; }
 
-    // Movement (méterben: 1 méter kb. 50 pixel volt 2D-ben)
+    // Movement
     [ExportGroup("Movement")]
     [Export] public float MaxSpeed = 6f;
     [Export] public float Acceleration = 30f;

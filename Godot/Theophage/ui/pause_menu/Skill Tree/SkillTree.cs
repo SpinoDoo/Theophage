@@ -14,7 +14,6 @@ public partial class SkillTree : Control
     private Tween _tween;
 
     private int index = 0;
-    // Called when the node enters the scene tree for the first time.
     public override void _Ready()
 	{
         _innerLayout = GetNode<Control>("InnerLayout");
@@ -24,7 +23,6 @@ public partial class SkillTree : Control
         ShowLayer(index);
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
         if (!IsVisibleInTree()) return;
@@ -70,7 +68,7 @@ public partial class SkillTree : Control
         }
     }
 
-    // Only the current layer is clickable, the others are just visible in the background
+    // Layer animation
     private void AnimateLayer(Control layer, float size, float visibility, bool clickable)
     {
         _tween.TweenProperty(layer, "scale", new Vector2(size, size), ZoomTime);

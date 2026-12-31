@@ -3,8 +3,8 @@ using System;
 
 public partial class Crit : WeaponEffect
 {
-    public float Chance = 0f;       // 20% esély
-    public float Multiplier = 0f;     // dupla sebzés
+    public float Chance = 0f;
+    public float Multiplier = 0f;
 
     public float TotalMultiplier => Multiplier + Mc.Instance.CritBonus.Multiplier;
     public float TotalChance => Chance + Mc.Instance.CritBonus.Chance;

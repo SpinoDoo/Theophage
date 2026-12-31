@@ -4,7 +4,6 @@ using System.Runtime.CompilerServices;
 
 public partial class InnerLayout : Control
 {
-	// Called when the node enters the scene tree for the first time.
 	private Label _hpLabel;
 	private Label _strengthLabel;
 	private Label _speed;
@@ -21,7 +20,6 @@ public partial class InnerLayout : Control
         _absorbedFata = GetNode<Label>("AbsorbedFata");
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		if(!IsVisibleInTree()) return;

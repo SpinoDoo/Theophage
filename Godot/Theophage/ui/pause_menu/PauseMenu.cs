@@ -3,7 +3,6 @@ using System;
 
 public partial class PauseMenu : CanvasLayer
 {
-    // Called when the node enters the scene tree for the first time.
     private static readonly StringName pause = "Pause";
 
 

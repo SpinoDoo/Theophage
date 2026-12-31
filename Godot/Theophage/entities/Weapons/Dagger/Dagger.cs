@@ -1,13 +1,10 @@
 using Godot;
 
-// Jelenet: Dagger (Node3D) → Light, Heavy, EndingLight, EndingHeavy (Area3D-k)
-// A Heavy alatt CollisionPolygon3D, a többi alatt CollisionShape3D.
-// A hitboxok méretét és helyét a kód állítja be a _Ready-ben (méterben).
 public partial class Dagger : Weapon
 {
     public override int EndingOrder => 1;
 
-    // Hitbox méretek
+    // Hitbox sizes
     [ExportGroup("Hitboxes")]
     [Export] public float StabLength = 2.2f;
     [Export] public float StabWidth = 0.5f;
@@ -17,7 +14,7 @@ public partial class Dagger : Weapon
     [Export] public float DashStabLength = 3f;
     [Export] public float DashStabWidth = 0.7f;
 
-    // Hitboxok
+    // Hitboxes
     private Area3D _light;
     private Area3D _heavy;
     private Area3D _endingLight;
@@ -40,7 +37,7 @@ public partial class Dagger : Weapon
         Effects.Add(new Crit() { Chance = 0.4f, Multiplier = 2.5f });
     }
 
-    // Light: 3 szúrás előre
+    // Light
     public override void Light(WeaponHolder holder, Vector3 direction)
     {
         holder.Hit(_light, direction, 1, windup: 0.1f, step: 7f, ratio: 0.33f);
@@ -48,20 +45,20 @@ public partial class Dagger : Weapon
         holder.Hit(_light, direction, 1, windup: 0.1f, delay: 0.1f, step: 7f, ratio: 0.33f);
     }
 
-    // Heavy: félhold söprés, lassabb
+    // Heavy
     public override void Heavy(WeaponHolder holder, Vector3 direction)
     {
         holder.Hit(_heavy, direction, 2, windup: 0.2f, step: 10f, ratio: 1f);
     }
 
-    // Kombózáró L: eldobja a pengéket (hangsúlyosan nagyobb dobás)
+    // Ending Light
     public override void EndingL(WeaponHolder holder, Vector3 direction, bool emphasized)
     {
         holder.Hit(_endingLight, direction, emphasized ? 4 : 3, windup: 0.25f,
                    scale: emphasized ? 1.3f : 1f, ratio: 1f);
     }
 
-    // Kombózáró H: nagy, gyors előreugrás, a végén szúrás
+    // Ending Heavy
     public override void EndingH(WeaponHolder holder, Vector3 direction, bool emphasized)
     {
         holder.Hit(_endingHeavy, direction, emphasized ? 5 : 4,

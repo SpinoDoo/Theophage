@@ -3,7 +3,7 @@ using System;
 
 public partial class CharacterPreview : SubViewportContainer
 {
-    // Copies the player's model, so if the model changes in player.tscn it changes here too
+    // Player model
     public override void _Ready()
     {
         if (Mc.Instance == null) return;

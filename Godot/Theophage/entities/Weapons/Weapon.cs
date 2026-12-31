@@ -20,115 +20,120 @@ public abstract partial class Weapon : Node3D
 
     public List<WeaponEffect> Effects = new ();
 
+
     // Rectangle
     protected static void SetBox(Area3D area, float length, float width)
     {
-        ResetArea(area);
-        CollisionShape3D shapeNode = area.GetNode<CollisionShape3D>("CollisionShape3D");
-        shapeNode.Rotation = Vector3.Zero;
-        shapeNode.Scale = Vector3.One;
-        shapeNode.Position = new Vector3(length / 2, HitboxHeight / 2, 0);
-        if (shapeNode.Shape is BoxShape3D box)
-            box.Size = new Vector3(length, HitboxHeight, width);
-        else
-            shapeNode.Shape = new BoxShape3D { Size = new Vector3(length, HitboxHeight, width) };
+        BoxShape3D shape = new BoxShape3D();
+        shape.Size = new Vector3(length, HitboxHeight, width);
 
-        SetTelegraph(area, new PlaneMesh { Size = new Vector2(length, width) },
-                     new Vector3(length / 2, TelegraphY, 0));
+        PlaneMesh mesh = new PlaneMesh();
+        mesh.Size = new Vector2(length, width);
+
+        SetShape(area, shape, length / 2);
+        SetTelegraph(area, mesh, length / 2);
     }
 
     // Circle
     protected static void SetCircle(Area3D area, float radius, float distance = 0f)
     {
-        ResetArea(area);
-        CollisionShape3D shapeNode = area.GetNode<CollisionShape3D>("CollisionShape3D");
-        shapeNode.Rotation = Vector3.Zero;
-        shapeNode.Scale = Vector3.One;
-        shapeNode.Position = new Vector3(distance, HitboxHeight / 2, 0);
-        shapeNode.Shape = new CylinderShape3D { Radius = radius, Height = HitboxHeight };
-        //long verison
-        //CylinderShape3D cylinder = new CylinderShape3D();
-        //cylinder.Radius = radius;
-        //cylinder.Height = HitboxHeight;
-        //shapeNode.Shape = cylinder;
+        CylinderShape3D shape = new CylinderShape3D();
+        shape.Radius = radius;
+        shape.Height = HitboxHeight;
 
+        CylinderMesh mesh = new CylinderMesh();
+        mesh.TopRadius = radius;
+        mesh.BottomRadius = radius;
+        mesh.Height = 0.01f;
 
-        SetTelegraph(area, new CylinderMesh { TopRadius = radius, BottomRadius = radius, Height = 0.01f },
-                     new Vector3(distance, TelegraphY, 0));
-    }
-
-    
-    protected static void SetHalfCircle(Area3D area, float radius)
-    {
-        ResetArea(area);
-        Vector2[] points = HalfCircle(radius);
-        CollisionPolygon3D polygonNode = area.GetNode<CollisionPolygon3D>("CollisionPolygon3D");
-        polygonNode.Rotation = new Vector3(-Mathf.Pi / 2, 0, 0);
-        polygonNode.Scale = Vector3.One;
-        polygonNode.Position = Vector3.Zero;
-        polygonNode.Depth = HitboxHeight * 2;
-        polygonNode.Polygon = points;
-
-        SetTelegraph(area, FlatPolygonMesh(points), new Vector3(0, TelegraphY, 0));
+        SetShape(area, shape, distance);
+        SetTelegraph(area, mesh, distance);
     }
 
     // Half Circle
-    protected static Vector2[] HalfCircle(float radius, int steps = 16)
+    protected static void SetHalfCircle(Area3D area, float radius)
     {
-        Vector2[] points = new Vector2[steps + 2];
-        points[0] = Vector2.Zero;
+        Vector2[] points = HalfCircle(radius);
 
-        for (int i = 0; i <= steps; i++)
+        area.Transform = Transform3D.Identity;
+
+        CollisionPolygon3D polygonNode = area.GetNode<CollisionPolygon3D>("CollisionPolygon3D");
+        polygonNode.Transform = Transform3D.Identity;
+        polygonNode.RotationDegrees = new Vector3(-90, 0, 0);
+        polygonNode.Depth = HitboxHeight * 2;
+        polygonNode.Polygon = points;
+
+        SetTelegraph(area, FlatPolygonMesh(points), 0);
+    }
+
+    // Half Circle Points
+    private static Vector2[] HalfCircle(float radius)
+    {
+        List<Vector2> points = new List<Vector2>();
+        points.Add(Vector2.Zero);
+
+        for (int angle = -90; angle <= 90; angle += 10)
         {
-            float angle = Mathf.Lerp(-Mathf.Pi / 2, Mathf.Pi / 2, i / (float)steps);
-            points[i + 1] = Vector2.FromAngle(angle) * radius;
+            Vector2 direction = Vector2.Right.Rotated(Mathf.DegToRad(angle));
+            points.Add(direction * radius);
         }
 
-        return points;
+        return points.ToArray();
     }
 
-    private static void ResetArea(Area3D area)
+    // Hitbox Shape
+    private static void SetShape(Area3D area, Shape3D shape, float distance)
     {
-        area.Position = Vector3.Zero;
-        area.Rotation = Vector3.Zero;
-        area.Scale = Vector3.One;
+        area.Transform = Transform3D.Identity;
+
+        CollisionShape3D shapeNode = area.GetNode<CollisionShape3D>("CollisionShape3D");
+        shapeNode.Transform = Transform3D.Identity;
+        shapeNode.Position = new Vector3(distance, HitboxHeight / 2, 0);
+        shapeNode.Shape = shape;
     }
 
-    // Draw Datas
-    private static void SetTelegraph(Area3D area, Mesh mesh, Vector3 position)
+    // Telegraph
+    private static void SetTelegraph(Area3D area, Mesh mesh, float distance)
     {
         MeshInstance3D telegraph = area.GetNodeOrNull<MeshInstance3D>("Telegraph");
         if (telegraph == null)
         {
-            telegraph = new MeshInstance3D { Name = "Telegraph" };
+            telegraph = CreateFlatMesh("Telegraph");
             area.AddChild(telegraph);
         }
 
         telegraph.Mesh = mesh;
-        telegraph.Position = position;
+        telegraph.Position = new Vector3(distance, TelegraphY, 0);
         telegraph.Visible = false;
-        telegraph.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
-        telegraph.MaterialOverride = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-            AlbedoColor = new Color(1, 0.15f, 0.15f, 0),
-        };
     }
 
-    
+    // Flat Mesh
+    public static MeshInstance3D CreateFlatMesh(string name)
+    {
+        StandardMaterial3D material = new StandardMaterial3D();
+        material.ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded;
+        material.Transparency = BaseMaterial3D.TransparencyEnum.Alpha;
+        material.CullMode = BaseMaterial3D.CullModeEnum.Disabled;
+
+        MeshInstance3D meshNode = new MeshInstance3D();
+        meshNode.Name = name;
+        meshNode.Visible = false;
+        meshNode.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+        meshNode.MaterialOverride = material;
+
+        return meshNode;
+    }
+
+    // Polygon Mesh
     private static Mesh FlatPolygonMesh(Vector2[] points)
     {
+        List<Vector3> corners = new List<Vector3>();
+        foreach (Vector2 point in points)
+            corners.Add(new Vector3(point.X, 0, point.Y));
+
         SurfaceTool surface = new SurfaceTool();
         surface.Begin(Mesh.PrimitiveType.Triangles);
-
-        for (int i = 1; i < points.Length - 1; i++)
-        {
-            surface.AddVertex(new Vector3(points[0].X, 0, points[0].Y));
-            surface.AddVertex(new Vector3(points[i].X, 0, points[i].Y));
-            surface.AddVertex(new Vector3(points[i + 1].X, 0, points[i + 1].Y));
-        }
+        surface.AddTriangleFan(corners.ToArray());
 
         return surface.Commit();
     }
