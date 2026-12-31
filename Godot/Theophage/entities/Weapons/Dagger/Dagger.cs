@@ -37,7 +37,7 @@ public partial class Dagger : Weapon
         SetBox(_endingLight, ThrowLength, ThrowWidth);
         SetBox(_endingHeavy, DashStabLength, DashStabWidth);
 
-        Effects.Add(new Crit());
+        Effects.Add(new Crit() { Chance = 0.4f, Multiplier = 2.5f });
     }
 
     // Light: 3 szúrás előre

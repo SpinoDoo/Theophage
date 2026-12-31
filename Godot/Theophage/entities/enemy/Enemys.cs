@@ -73,6 +73,7 @@ public partial class Enemys : CharacterBody3D
             return;
 
         _hp -= damage;
+        GD.Print($"Enemy took {damage} damage, remaining HP: {_hp}");
         if (_hp <= 0)
             Die();
     }

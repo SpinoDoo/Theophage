@@ -27,6 +27,7 @@ public partial class ClockOnChain : Weapon
     private Area3D _endingLight;
     private Area3D _endingHeavy;
 
+    
     public override void _Ready()
     {
         _lightFirst = GetNode<Area3D>("LightFirst");
@@ -36,10 +37,12 @@ public partial class ClockOnChain : Weapon
         _endingHeavy = GetNode<Area3D>("EndingHeavy");
 
         SetBox(_lightFirst, ChainLength, ChainWidth);
-        SetCircle(_lightSecond, WeightRadius, ChainLength);   // a lánc végén
-        SetCircle(_heavy, DariusRadius);                       // a játékos körül
-        SetCircle(_endingLight, EndingDariusRadius);           // a játékos körül
-        SetCircle(_endingHeavy, ImpactRadius);                 // a helyét az EndingH állítja
+        SetCircle(_lightSecond, WeightRadius, ChainLength);  
+        SetCircle(_heavy, DariusRadius);                      
+        SetCircle(_endingLight, EndingDariusRadius);           
+        SetCircle(_endingHeavy, ImpactRadius);
+
+        Effects.Add(new Crit() { Chance = 0f, Multiplier = 2f });
     }
 
     // Light: kidobja a láncot, a súly a végén nagyot üt, visszahúzáskor kisebbet

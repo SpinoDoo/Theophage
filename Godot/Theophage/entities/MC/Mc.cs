@@ -37,12 +37,16 @@ public partial class Mc : CharacterBody3D
 
     [ExportGroup("Stats")]
     [Export] public int MaxHp = 100;
-    public int Hp { get; private set; }
+    public int Hp { get; set; }
     [Export] public int Dmg = 1;
 
 
 
     public List<string> AbsorbedFata = new();
+
+    // Effects
+
+    public Crit CritBonus = new();
 
 
     private float _blinkCooldownLeft;
