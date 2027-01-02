@@ -9,7 +9,7 @@ public partial class SkillButton : Button
 
     [Export] public SkillDatas _data;
     private bool _unlocked = false;
-
+    Mc player => Mc.Instance;
     public override void _Ready()
     {
         Pressed += OnPressed;
@@ -17,7 +17,7 @@ public partial class SkillButton : Button
 
     private void OnPressed()
     {
-        if (_unlocked || _data == null) return;
+        if (player == null || _unlocked || _data == null || player.StatPoints <= 0) return;
 
  
 
@@ -28,7 +28,7 @@ public partial class SkillButton : Button
 
     private void Apply()
     {
-        Mc player = Mc.Instance;
+        
 
         player.Dmg += _data.Dmg;
         player.MaxHp += _data.MaxHp;
@@ -36,6 +36,7 @@ public partial class SkillButton : Button
         player.MaxSpeed += _data.Speed;
         player.CritBonus.Chance += _data.CritChance;
         player.CritBonus.Multiplier += _data.CritMultiplier;
+        player.StatPoints--;
     }
 
     private void UnlockedSkill()

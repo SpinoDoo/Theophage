@@ -34,6 +34,7 @@ public partial class Mc : CharacterBody3D
     [Export] public int BaseCost = 10;
     [Export] public int step = 5;
     public int ExperienceToNextLevel => BaseCost + step * (Level - 1);
+    [Export] public int StatPoints = 0;
 
     [ExportGroup("Stats")]
     [Export] public int MaxHp = 100;
@@ -125,7 +126,7 @@ public partial class Mc : CharacterBody3D
     public void GainExperience(int amount)
     {
         Experience += amount;
-        if(Experience >= ExperienceToNextLevel)
+        while(Experience >= ExperienceToNextLevel)
         {
             LevelUp();
         }
@@ -135,6 +136,7 @@ public partial class Mc : CharacterBody3D
     {
         Experience -= ExperienceToNextLevel;
         Level++;
+        StatPoints++;
         GD.Print($"Level Up! New Level: {Level}");
 
     }
